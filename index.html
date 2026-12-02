@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://script.google.com https://*.googleusercontent.com; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Colinas 21</title>
+<meta name="theme-color" content="#0f4c5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Colinas 21">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#0f4c5c;color:#fff;font:16px system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top,0);width:100%;height:calc(100% - env(safe-area-inset-top,0px));border:0;background:#f3f6f7}
+#load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+#load img{width:72px;height:72px;border-radius:18px}
+</style>
+</head>
+<body>
+<div id="load"><img src="icon-192.png" alt=""><div>A abrir a plataforma…</div></div>
+<iframe id="app" title="Colinas 21 · plataforma do condomínio" src="https://script.google.com/macros/s/AKfycbzsjVqy1SyrvVK74bvWgtjqAuQ9bA5F6j4WvI7LN2I51QHtwInY0ZgBs20d0V3NwIAKxQ/exec" allow="camera; clipboard-write"></iframe>
+<script src="app.js"></script>
+</body>
+</html>
