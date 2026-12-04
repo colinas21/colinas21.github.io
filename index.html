@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://script.google.com https://*.googleusercontent.com; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; frame-src https://script.google.com https://*.googleusercontent.com; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self' https://cdn.jsdelivr.net; media-src 'self' blob: mediastream:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Colinas 21</title>
 <meta name="theme-color" content="#0f4c5c">
@@ -19,11 +19,24 @@ html,body{margin:0;height:100%;background:#0f4c5c;color:#fff;font:16px system-ui
 #app{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top,0);width:100%;height:calc(100% - env(safe-area-inset-top,0px));border:0;background:#f3f6f7}
 #load{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
 #load img{width:72px;height:72px;border-radius:18px}
+#ler{position:fixed;inset:0;z-index:10;background:#000;display:flex;flex-direction:column}
+#ler[hidden]{display:none}
+#ler .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 12px;background:#0f4c5c}
+#ler .top b{font-size:17px}
+#ler button,#ler label{font:600 16px system-ui,-apple-system,sans-serif;border:0;border-radius:12px;padding:12px 16px;cursor:pointer}
+#ler .x{background:rgba(255,255,255,.15);color:#fff}
+#ler .box{position:relative;flex:1;overflow:hidden}
+#ler video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#ler .frame{position:absolute;left:50%;top:50%;width:64vmin;height:64vmin;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:20px;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}
+#ler .bot{padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:#0f4c5c;display:grid;gap:10px;text-align:center}
+#ler .bot p{margin:0;font-size:15px;line-height:1.4}
+#ler label{background:#f28c28;color:#1b1208;display:block}
 </style>
 </head>
 <body>
 <div id="load"><img src="icon-192.png" alt=""><div>A abrir a plataforma…</div></div>
 <iframe id="app" title="Colinas 21 · plataforma do condomínio" src="https://script.google.com/macros/s/AKfycbzsjVqy1SyrvVK74bvWgtjqAuQ9bA5F6j4WvI7LN2I51QHtwInY0ZgBs20d0V3NwIAKxQ/exec" allow="camera; clipboard-write"></iframe>
+<div id="ler" hidden role="dialog" aria-modal="true" aria-label="Ler código QR"><div class="top"><b>Ler código QR</b><button class="x" id="ler_x" type="button">Fechar</button></div><div class="box"><video id="ler_v" playsinline muted autoplay></video><span class="frame" aria-hidden="true"></span></div><div class="bot"><p id="ler_s" role="status">A abrir a câmara…</p><label>Tirar fotografia ao código<input id="ler_f" type="file" accept="image/*" capture="environment" hidden></label></div></div>
 <script src="app.js"></script>
 </body>
 </html>
