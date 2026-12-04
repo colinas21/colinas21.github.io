@@ -5,7 +5,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
    (a app instalada) que abre a câmara quando a plataforma pede. Só aceita códigos da própria plataforma:
    depois de ler, abre o endereço do código dentro da app, que regista o ponto da ronda ou o local. */
 (function () {
-  var fr = document.getElementById('app'), EXEC = fr.getAttribute('src').split('?')[0], ORIG = new URL(EXEC).origin;
+  var fr = document.getElementById('app'), EXEC = fr.getAttribute('src').split('?')[0], ORIG = new URL(EXEC).origin, ID = (EXEC.match(/\/s\/([^\/]+)\/exec$/) || [])[1] || '';
   var box = document.getElementById('ler'), vid = document.getElementById('ler_v'), st = document.getElementById('ler_s'), inp = document.getElementById('ler_f');
   var stream = null, timer = 0, det = null, maxDim = 0;
   var JSQR = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', JSQR_SRI = 'sha384-b5Ya4Bq3qCyz39m2ISh+4DxjAIljdeFwK/BsXLuj9gugaNwAcj/ia15fxNZL9Nlx';
@@ -41,7 +41,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catc
   function close() { stop(); box.hidden = true; }
   function found(txt) {
     var u; try { u = new URL(String(txt).trim()); } catch (e) { msg('Este código não é da plataforma Colinas 21.'); return false; }
-    if (u.origin + u.pathname !== EXEC || !u.searchParams.get('l')) { msg('Este código não é da plataforma Colinas 21.'); return false; }
+    if (!(ID ? (u.hostname === 'script.google.com' && u.pathname.indexOf('/s/' + ID + '/exec') >= 0) : u.origin + u.pathname === EXEC) || !u.searchParams.get('l')) { msg('Este código não é da plataforma Colinas 21.'); return false; }
     close(); document.getElementById('load').hidden = false; fr.src = EXEC + '?l=' + encodeURIComponent(u.searchParams.get('l')) + (u.searchParams.get('k') ? '&k=' + encodeURIComponent(u.searchParams.get('k')) : '');
     return true;
   }
