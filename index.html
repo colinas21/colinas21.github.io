@@ -30,13 +30,19 @@ html,body{margin:0;height:100%;background:#0f4c5c;color:#fff;font:16px system-ui
 #ler .frame{position:absolute;left:50%;top:50%;width:64vmin;height:64vmin;transform:translate(-50%,-50%);border:3px solid #fff;border-radius:20px;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}
 #ler .bot{padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 16px);background:#0f4c5c;display:grid;gap:10px;text-align:center}
 #ler .bot p{margin:0;font-size:15px;line-height:1.4}
-#ler label{background:#f28c28;color:#1b1208;display:block}
+#ler label{background:rgba(255,255,255,.12);color:#fff;display:block;font-size:14px;padding:10px}
+#ler_r{font:700 18px system-ui,-apple-system,sans-serif;padding:12px 14px;border-radius:12px;background:#1f8a3b;color:#fff}
+#ler_r.dn{background:#c2412d}
+#ler_p{font-size:16px;font-weight:600}
+#ler .box.ok .frame{border-color:#3ddc6a;box-shadow:0 0 0 100vmax rgba(31,138,59,.45)}
+#ler .box.dn .frame{border-color:#ff6a4d;box-shadow:0 0 0 100vmax rgba(194,65,45,.45)}
+#ler .frame{transition:border-color .2s,box-shadow .2s}
 </style>
 </head>
 <body>
 <div id="load"><img src="icon-192.png" alt=""><div>A abrir a plataforma…</div></div>
 <iframe id="app" title="Colinas 21 · plataforma do condomínio" src="https://script.google.com/macros/s/AKfycbzsjVqy1SyrvVK74bvWgtjqAuQ9bA5F6j4WvI7LN2I51QHtwInY0ZgBs20d0V3NwIAKxQ/exec" allow="camera; clipboard-write"></iframe>
-<div id="ler" hidden role="dialog" aria-modal="true" aria-label="Ler código QR"><div class="top"><b>Ler código QR</b><button class="x" id="ler_x" type="button">Fechar</button></div><div class="box"><video id="ler_v" playsinline muted autoplay></video><span class="frame" aria-hidden="true"></span></div><div class="bot"><p id="ler_s" role="status">A abrir a câmara…</p><label>Tirar fotografia ao código<input id="ler_f" type="file" accept="image/*" capture="environment" hidden></label></div></div>
+<div id="ler" hidden role="dialog" aria-modal="true" aria-label="Ler código QR"><div class="top"><b>Ler código QR</b><button class="x" id="ler_x" type="button">Fechar</button></div><div class="box"><video id="ler_v" playsinline muted autoplay></video><span class="frame" aria-hidden="true"></span></div><div class="bot"><div id="ler_r" hidden></div><p id="ler_p"></p><p id="ler_s" role="status">A abrir a câmara…</p><label class="alt">Não lê? Tirar fotografia ao código<input id="ler_f" type="file" accept="image/*" capture="environment" hidden></label></div></div>
 <script src="app.js"></script>
 </body>
 </html>
